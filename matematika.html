@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ProjekPSAT</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="shortcut icon" href="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR8_0vgT7toECXX3CUrIxRcZ0mum85YXnz7i4xP4_tprw&s=10" type="image/x-icon">
+    <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+</head>
+<body>
+    
+  <!--heder-->
+  <div class="medsos">
+    <div class="container">
+        <ul>
+            <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+            <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+        </ul>
+
+    </div>
+
+</div>
+<header>
+    <div class="container">
+        <h1><a href="index.html">Let's Be Stars</a></h1>
+        <ul>
+            <li><a href="index.html">HOME</a></li>
+            <li><a href="profile.html">PROFILE</a></li>
+            <li class="active"><a href="subjects.html">SUBJECTS</a></li>
+        </ul>
+    </div>
+</header>
+
+<!--banner-->
+<section class="bannermatematika">
+    <div class="overlay">
+    <h2>MATEMATIKA</h2>
+</section>
+
+<!--about-->
+<section class="materimatematika">
+    <div class="container">
+        <h4>📊Validasi Logika Hitung Emisi Karbon</h4>
+        <label>Penggunaan Listrik (kWh)</label>
+        <input id="listrik" placeholder="Contoh: 100" type="number"/>
+        <label>Penggunaan BBM (Liter)</label>
+        <input id="bbm" placeholder="Contoh: 50" type="number"/>
+        <label>Hasil Hitung Manual (kg CO₂)</label>
+        <input id="manual" placeholder="Masukkan hasil perhitungan manual" type="number"/>
+        <button onclick="validasi()">Validasi</button>
+        <div class="hasil" id="output"></div>
+        <script>
+        function validasi(){
+        
+            let listrik = parseFloat(document.getElementById("listrik").value) || 0;
+            let bbm = parseFloat(document.getElementById("bbm").value) || 0;
+            let manual = parseFloat(document.getElementById("manual").value) || 0;
+        
+            // Faktor emisi
+            const faktorListrik = 0.85;
+            const faktorBBM = 2.31;
+        
+            // Perhitungan otomatis aplikasi
+            let otomatis =
+                (listrik * faktorListrik) +
+                (bbm * faktorBBM);
+        
+            otomatis = otomatis.toFixed(2);
+        
+            // Selisih
+            let selisih =
+                Math.abs(manual - otomatis).toFixed(2);
+        
+            let status =
+                selisih <= 0.01
+                ? "✅ Valid (sesuai)"
+                : "❌ Tidak Valid (berbeda)";
+        
+            document.getElementById("output").innerHTML = `
+                <h3>Hasil Validasi</h3>
+                <p><b>Output Otomatis:</b> ${otomatis} kg CO₂</p>
+                <p><b>Hasil Manual:</b> ${manual.toFixed(2)} kg CO₂</p>
+                <p><b>Selisih:</b> ${selisih} kg CO₂</p>
+                <p><b>Status:</b> ${status}</p>
+            `;
+        }
+        </script>
+        <h4>Hitung manual di kertas</h4>
+        <img alt="" src="gambar/mtk1.jpg" srcset=""/>
+        <img alt="" src="gambar/mtk2.jpg" srcset=""/>
+        </body>
+        </main>
+        <br><br>
+            <a href="subjects.html" class="kembali">
+                ← Kembali
+            </a>
+         </p>
+    </div>
+</section>
+
+    <!--footer-->
+    <footer>
+        <div class="container">
+            <small>PSAT 2026</small>
+        </div>
+    </footer>
+</body>
+</html>
